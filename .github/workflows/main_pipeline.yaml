@@ -40,6 +40,6 @@ jobs:
         working-directory: terraform/environment/dev
         run: terraform plan 
       
-      - name: Terraform plan
+      - name: Terraform apply
         working-directory: terraform/environment/dev
         run: terraform apply --auto-approve
