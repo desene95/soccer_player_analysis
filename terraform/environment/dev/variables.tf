@@ -40,7 +40,7 @@ variable "workbench_name" {
 
 variable "cloud_run_image" {
   type = string
-  default = "northamerica-northeast1-docker.pkg.devai-mumbo-jumbo/football-ai/api:latest"
+  default = "northamerica-northeast1-docker.pkg.dev/ai-mumbo-jumbo/football-ai/api:latest"
   # example:
   # northamerica-northeast1-docker.pkg.dev/my-project/football-ai/api:latest
 }

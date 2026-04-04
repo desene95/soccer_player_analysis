@@ -30,3 +30,17 @@ gcloud iam service-accounts add-iam-policy-binding github-actions-sa@ai-mumbo-ju
 
 # provider resource name
 projects/432601842453/locations/global/workloadIdentityPools/github-pool/providers/github-provider
+
+# needed roles
+gcloud projects add-iam-policy-binding ai-mumbo-jumbo \
+  --member="serviceAccount:github-actions-sa@ai-mumbo-jumbo.iam.gserviceaccount.com" \
+  --role="roles/resourcemanager.projectIamAdmin"
+
+gcloud projects add-iam-policy-binding ai-mumbo-jumbo \
+  --member="serviceAccount:github-actions-sa@ai-mumbo-jumbo.iam.gserviceaccount.com" \
+  --role="roles/serviceusage.serviceUsageAdmin"
+
+gcloud iam service-accounts add-iam-policy-binding \
+  football-ai-cloudrun-sa@ai-mumbo-jumbo.iam.gserviceaccount.com \
+  --member="serviceAccount:github-actions-sa@ai-mumbo-jumbo.iam.gserviceaccount.com" \
+  --role="roles/iam.serviceAccountUser"
