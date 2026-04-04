@@ -37,4 +37,5 @@ jobs:
         run: terraform init
 
       - name: Terraform plan
+        working-directory: terraform/environment/dev
         run: terraform plan 
