@@ -5,7 +5,7 @@ import {
 
 import {
   to = google_storage_bucket.video_bucket
-  id = "your-bucket-name"
+  id = "ai-mumbo-jumbo-bucket"
 }
 
 import {
