@@ -44,3 +44,19 @@ gcloud iam service-accounts add-iam-policy-binding \
   football-ai-cloudrun-sa@ai-mumbo-jumbo.iam.gserviceaccount.com \
   --member="serviceAccount:github-actions-sa@ai-mumbo-jumbo.iam.gserviceaccount.com" \
   --role="roles/iam.serviceAccountUser"
+
+# Working with vertex AI
+- Upload clip to gs://ai-mumbo-jumbo-bucket/raw/clips/
+- Go to Vertex AI
+  Go to Workbench
+  Find your instance, likely football-ai-wb
+  If it is stopped, start it
+  Click Open JupyterLab
+- Inside JupyterLab:
+  create a new Python notebook
+  use a Python 3 kernel
+- install the basic packages
+  !pip install ultralytics opencv-python google-cloud-storage
+- copy the clip from GCS into Workbench
+  !mkdir -p /home/jupyter/data
+  !gcloud storage cp gs://ai-mumbo-jumbo-bucket/raw/clips/clip1.mp4 /home/jupyter/data/clip1.mp4

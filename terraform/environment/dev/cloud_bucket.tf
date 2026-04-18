@@ -5,7 +5,7 @@ resource "google_storage_bucket" "video_bucket" {
   name                        = var.bucket_name
   location                    = var.region
   uniform_bucket_level_access = true
-  force_destroy               = false
+  force_destroy               = true
 
   labels = local.common_labels
 
@@ -43,16 +43,19 @@ resource "google_storage_bucket_object" "raw_prefix" {
   name    = "raw/.keep"
   bucket  = google_storage_bucket.video_bucket.name
   content = "keep"
+ 
 }
 
 resource "google_storage_bucket_object" "processed_prefix" {
   name    = "processed/.keep"
   bucket  = google_storage_bucket.video_bucket.name
   content = "keep"
+  
 }
 
 resource "google_storage_bucket_object" "reports_prefix" {
   name    = "reports/.keep"
   bucket  = google_storage_bucket.video_bucket.name
   content = "keep"
+  
 }
